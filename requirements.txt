@@ -1,0 +1,62 @@
++------------------------------------+
+       |            DIM_CUSTOMER            |
+       +------------------------------------+
+       | PK | customer_key (SERIAL)         | <----------+
+       |    | customer_id (VARCHAR)         |            |
+       |    | customer_unique_id (VARCHAR)  |            |
+       |    | customer_zip_code_prefix (INT)|            |
+       |    | customer_city (VARCHAR)       |            |
+       |    | customer_state (VARCHAR)      |            |
+       +------------------------------------+            |
+                                                         |
+       +------------------------------------+            |
+       |            DIM_PRODUCT             |            |
+       +------------------------------------+            |
+       | PK | product_key (SERIAL)          | <--------+ |
+       |    | product_id (VARCHAR)          |          | |
+       |    | product_category_name (VC)    |          | |
+       |    | product_category_name_eng(VC) |          | |
+       |    | product_weight_g (NUMERIC)    |          | |
+       |    | product_length_cm (NUMERIC)   |          | |
+       |    | product_height_cm (NUMERIC)   |          | |
+       |    | product_width_cm (NUMERIC)    |          | |
+       +------------------------------------+          | |
+                                                       | |
+                                        +----------------------------------+
+                                        |           FACT_ORDERS            |
+                                        +----------------------------------+
+                                        | PK | order_key (SERIAL)          |
+                                        |    | order_id (VARCHAR)          |
+                                        | FK | customer_key (INT)          |
+                                        | FK | product_key (INT)           |
+                                        | FK | seller_key (INT)            |
+                                        | FK | time_key (INT)              |
+                                        |    | price (NUMERIC)             |
+                                        |    | freight_value (NUMERIC)     |
+                                        |    | payment_value (NUMERIC)     |
+                                        |    | quantity (INT)              |
+                                        +----------------------------------+
+                                                       | |
+       +------------------------------------+          | |
+       |             DIM_SELLER             |          | |
+       +------------------------------------+          | |
+       | PK | seller_key (SERIAL)           | <--------+ |
+       |    | seller_id (VARCHAR)           |            |
+       |    | seller_zip_code_prefix (INT)  |            |
+       |    | seller_city (VARCHAR)         |            |
+       |    | seller_state (VARCHAR)        |            |
+       +------------------------------------+            |
+                                                         |
+       +------------------------------------+            |
+       |              DIM_TIME              |            |
+       +------------------------------------+            |
+       | PK | time_key (SERIAL)             | <----------+
+       |    | date (DATE, UNIQUE)           |
+       |    | day (INT)                     |
+       |    | month (INT)                   |
+       |    | quarter (VARCHAR)             |
+       |    | year (INT)                    |
+       |    | week (INT)                    |
+       |    | weekday (INT)                 |
+       |    | month_name (VARCHAR)          |
+       +------------------------------------+
