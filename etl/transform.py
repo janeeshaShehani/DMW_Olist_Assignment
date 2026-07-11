@@ -106,3 +106,10 @@ if __name__ == "__main__":
     time = transform_time()
     print("\nTime Dimension")
     print(time.head())
+
+    fact = transform_fact()
+
+    print("\nFact Table Preview")
+    print(fact.head())
+
+    print(f"\nRows: {len(fact)}")
